@@ -1,0 +1,24 @@
+# Python virtual environments & bytecode
+.venv/
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Native C++/CUDA build directories & compiled extensions
+build/
+*.so
+*.dylib
+*.dll
+*.o
+*.obj
+
+# Test & linter caches
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+
+# Generated benchmark outputs & diagnostic figures
+outputs/
+
+# macOS metadata
+.DS_Store

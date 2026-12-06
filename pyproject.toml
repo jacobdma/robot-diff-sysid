@@ -1,0 +1,32 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "robot-diff-sysid"
+version = "0.1.0"
+description = "Differentiable articulated rigid-body physics simulator and physical parameter estimation using NVIDIA Warp, Newton, C++/CUDA, PyTorch, SciPy, and MuJoCo."
+readme = "README.md"
+requires-python = ">=3.11,<3.14"
+dependencies = [
+    "numpy>=1.26",
+    "scipy>=1.12",
+    "torch>=2.2",
+    "warp-lang>=1.5",
+    "newton",
+    "mujoco>=3.1",
+    "pybind11>=2.12",
+    "matplotlib>=3.8",
+    "pytest>=8.0",
+]
+
+[project.scripts]
+diff-sysid-demo = "diff_sysid.cli:main_demo"
+diff-sysid-bench = "diff_sysid.cli:main_bench"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/diff_sysid"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra"
